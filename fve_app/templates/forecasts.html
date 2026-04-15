@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% block title %}Forecasty{% endblock %}
+{% block content %}
+<section class="card">
+  <div class="toolbar">
+    <div>
+      <h2>Forecasty</h2>
+      <div class="muted">Hodinova predpoved na vybrany den</div>
+    </div>
+    <form method="post" action="/jobs/fetch-now">
+      <button class="button primary" type="submit">Spustit nacteni ted</button>
+    </form>
+  </div>
+
+  <form class="inline-form" method="get" action="/forecasts">
+    <div>
+      <label for="site_id">FVE</label>
+      <select id="site_id" name="site_id">
+        <option value="">Vsechny</option>
+        {% for site in sites %}
+        <option value="{{ site.site_id }}" {% if selected_site_id == site.site_id %}selected{% endif %}>{{ site.name }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div>
+      <label for="date">Datum</label>
+      <input id="date" type="date" name="date_value" value="{{ selected_date }}">
+    </div>
+    <div>
+      <button class="button" type="submit">Filtrovat</button>
+    </div>
+  </form>
+
+  <table>
+    <thead>
+      <tr>
+        <th>FVE</th>
+        <th>Cas</th>
+        <th>Teplota</th>
+        <th>Cloud High</th>
+        <th>Cloud Low</th>
+        <th>Cloud Medium</th>
+        <th>Dew Point</th>
+        <th>Fog</th>
+        <th>Humidity</th>
+        <th>Run</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for row in rows %}
+      <tr>
+        <td>{{ row.site_name }}</td>
+        <td>{{ row.timestamp_local.strftime("%Y-%m-%d %H:%M") }}</td>
+        <td>{{ row.air_temperature if row.air_temperature is not none else "" }}</td>
+        <td>{{ row.cloud_area_fraction_high if row.cloud_area_fraction_high is not none else "" }}</td>
+        <td>{{ row.cloud_area_fraction_low if row.cloud_area_fraction_low is not none else "" }}</td>
+        <td>{{ row.cloud_area_fraction_medium if row.cloud_area_fraction_medium is not none else "" }}</td>
+        <td>{{ row.dew_point_temperature if row.dew_point_temperature is not none else "" }}</td>
+        <td>{{ row.fog_area_fraction if row.fog_area_fraction is not none else "" }}</td>
+        <td>{{ row.relative_humidity if row.relative_humidity is not none else "" }}</td>
+        <td>{{ row.forecast_run_at }}</td>
+      </tr>
+      {% else %}
+      <tr>
+        <td colspan="10" class="muted">Pro tento filtr zatim nejsou ulozena zadna data.</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endblock %}

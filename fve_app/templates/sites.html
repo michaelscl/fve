@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block title %}FVE{% endblock %}
+{% block content %}
+<div class="grid">
+  <section class="card">
+    <h2>{{ page_title }}</h2>
+    <p class="muted">Ulozena data se zapisuji jako historie do measurementu <code>fve_sites</code>.</p>
+    <form method="post" action="{{ form_action }}">
+      <label for="name">Nazev</label>
+      <input id="name" name="name" required value="{{ editing_site.name if editing_site else '' }}">
+
+      <label for="lat">Latitude</label>
+      <input id="lat" name="lat" type="number" step="any" required value="{{ editing_site.lat if editing_site else '' }}">
+
+      <label for="lon">Longitude</label>
+      <input id="lon" name="lon" type="number" step="any" required value="{{ editing_site.lon if editing_site else '' }}">
+
+      <label for="slope">Slope</label>
+      <input id="slope" name="slope" type="number" step="any" required value="{{ editing_site.slope if editing_site else '' }}">
+
+      <label for="azimuth">Azimut</label>
+      <input id="azimuth" name="azimuth" type="number" step="any" required value="{{ editing_site.azimuth if editing_site else '' }}">
+
+      <div class="actions">
+        <button class="button primary" type="submit">{% if editing_site %}Ulozit zmeny{% else %}Pridat FVE{% endif %}</button>
+        {% if editing_site %}
+        <a class="button" href="/sites">Zrusit</a>
+        {% endif %}
+      </div>
+    </form>
+  </section>
+
+  <section class="card">
+    <div class="toolbar">
+      <div>
+        <h2>Seznam FVE</h2>
+        <div class="muted">Aktivni i archivovane polozky</div>
+      </div>
+      <a class="button" href="/sites/new">Nova FVE</a>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Nazev</th>
+          <th>GPS</th>
+          <th>Sklon / azimut</th>
+          <th>Stav</th>
+          <th>Akce</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for site in sites %}
+        <tr>
+          <td>{{ site.name }}</td>
+          <td>{{ "%.5f"|format(site.lat) }}, {{ "%.5f"|format(site.lon) }}</td>
+          <td>{{ site.slope }} / {{ site.azimuth }}</td>
+          <td>
+            {% if site.active %}
+            <span class="badge ok">aktivni</span>
+            {% else %}
+            <span class="badge off">smazano</span>
+            {% endif %}
+          </td>
+          <td>
+            <div class="actions">
+              <a class="button" href="/sites/{{ site.site_id }}/edit">Upravit</a>
+              {% if site.active %}
+              <form method="post" action="/sites/{{ site.site_id }}/delete">
+                <button class="button warn" type="submit">Smazat</button>
+              </form>
+              {% endif %}
+            </div>
+          </td>
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="5" class="muted">Zatim tu neni zadna FVE.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+</div>
+{% endblock %}

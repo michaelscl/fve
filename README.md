@@ -19,6 +19,16 @@ Dockerized aplikace pro evidenci FVE a ukládání hodinové předpovědi počas
 docker compose up -d --build
 ```
 
+Na Linuxu můžete místo toho použít připravené skripty:
+
+```bash
+./start.sh
+./stop.sh
+./reset.sh
+```
+
+`./reset.sh` smaže i Docker volumes, tedy i uložená data InfluxDB.
+
 3. Otevřete:
    - aplikaci: `http://localhost:8000`
    - InfluxDB UI: `http://localhost:8086`

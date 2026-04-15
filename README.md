@@ -1,5 +1,7 @@
 # FVE Forecast Service
 
+> Upozornění: Toto je pracovní nefunkční verze určená pro vývoj a návrh řešení. Nepředpokládejte, že aplikace je kompletně dokončená nebo připravená pro produkční použití.
+
 Dockerized aplikace pro evidenci FVE a ukládání hodinové předpovědi počasí do InfluxDB.
 
 ## Co umí
